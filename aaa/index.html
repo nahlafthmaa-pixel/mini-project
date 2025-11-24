@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoteHub - Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+      scroll-behavior: smooth;
+    }
+
+    /* Hero Background */
+    .hero {
+      background: url('image1.jpg') no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: rgba(0, 0, 0, 0.6);
+      position: fixed;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    nav .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: white;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 16px;
+      transition: 0.3s;
+      padding: 6px 10px;
+    }
+
+    nav ul li a:hover {
+      color: #AFDDE5;
+    }
+
+    /* Dropdown */
+    nav ul li ul {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: rgba(0, 0, 0, 0.85);
+      min-width: 180px;
+      display: none;
+      flex-direction: column;
+      border-radius: 5px;
+    }
+
+    nav ul li:hover > ul {
+      display: flex;
+    }
+
+    nav ul li ul li a {
+      font-size: 14px;
+      padding: 10px;
+    }
+
+    nav ul li ul li a:hover {
+      background: #024950;
+      color: white;
+    }
+
+    /* Hero Content */
+    .hero-content {
+      margin: auto;
+      text-align: center;
+      color: white;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 40px;
+      border-radius: 12px;
+    }
+
+    .hero-content h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: #024950;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #01393d;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: black;
+    }
+
+    /* About Section */
+    .about-section {
+      display: flex;
+      gap: 40px;
+      padding: 80px 10%;
+      background: #f4f8fa;
+      align-items: center;
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .about-text h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #0e1e2e;
+    }
+
+    .about-text h3 {
+      margin: 15px 0 10px;
+      color: #024950;
+    }
+
+    .about-text p {
+      margin-bottom: 15px;
+      line-height: 1.6;
+      color: #444;
+    }
+
+    .about-img {
+      flex: 1;
+    }
+
+    .about-img img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    /* Features Section */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 60px 10%;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-card i {
+      font-size: 28px;
+      color: #024950;
+      margin-bottom: 10px;
+    }
+
+    .feature-card h4 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #024950;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 80px 10%;
+      text-align: center;
+      background: #f4f8fa;
+    }
+
+    .contact-section h2 {
+      font-size: 32px;
+      color: #0e1e2e;
+      margin-bottom: 20px;
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 30px;
+      align-items: center;
+    }
+
+    .contact-img img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .contact-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .info-box {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .info-box:hover {
+      transform: translateY(-5px);
+    }
+
+    .info-box i {
+      font-size: 28px;
+      color: #024950;
+      margin-bottom: 10px;
+    }
+
+    .info-box h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: #024950;
+    }
+
+    .info-box p, 
+    .info-box a {
+      font-size: 14px;
+      color: #555;
+      text-decoration: none;
+    }
+
+    .info-box a:hover {
+      color: #024950;
+    }
+
+    /* Footer */
+    footer {
+      background: #0e1e2e;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    @media (max-width: 900px) {
+      .about-section {
+        flex-direction: column;
+      }
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+      .contact-info {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero -->
+  <div class="hero" id="home">
+    <nav>
+      <div class="logo">NoteHub</div>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="auth.html">Register</a></li>
+        <li><a href="auth.html">Login</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-content">
+      <h1>Welcome to NoteHub</h1>
+      <p>Share, Learn, and Grow Together with High Quality Notes</p>
+      <a href="auth.html" class="btn btn-primary">Get Started</a>
+	<a href="index.html#about" class="btn btn-primary">Learn More</a>
+
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="about-text">
+      <h2>About NoteHub</h2>
+      <h3>Our Mission</h3>
+      <p>
+        At NoteHub, we believe that education should be accessible to everyone. 
+        Our mission is to create a platform where students and teachers can share knowledge, collaborate, and enhance the learning experience for all.
+      </p>
+      <p>
+        Founded in 2023, NoteHub has grown into a trusted resource for thousands of students and educators worldwide. 
+        We’re committed to maintaining a high-quality repository of educational materials that help students succeed in their academic journey.
+      </p>
+      <p>
+        Our platform is designed to be user-friendly, secure, and efficient, making it easy for users to upload, download, and organize their study materials.
+      </p>
+    </div>
+    <div class="about-img">
+      <img src="image2.jpg" alt="About NoteHub">
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="feature-card">
+      <i class="fas fa-upload"></i>
+      <h4>Easy Upload</h4>
+      <p>Upload your notes and study materials in various formats with just a few clicks.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fas fa-filter"></i>
+      <h4>Advanced Filtering</h4>
+      <p>Find exactly what you need by filtering notes by university, subject, year, and type.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fas fa-star"></i>
+      <h4>Rating System</h4>
+      <p>Rate and review notes to help others find the best resources.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fas fa-comments"></i>
+      <h4>Discussion & Comments</h4>
+      <p>Engage with other students and teachers through comments and discussions.</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <h2>Contact Us</h2>
+    <p>We’d love to hear from you! Get in touch with us for support, inquiries, or collaboration.</p>
+
+    <div class="contact-container">
+      <div class="contact-img">
+        <img src="image3.jpg" alt="Contact Us">
+      </div>
+      <div class="contact-info">
+        <div class="info-box">
+          <i class="fas fa-map-marker-alt"></i>
+          <h3>Address</h3>
+          <p>Aluva, Ernakulam, Kerala</p>
+        </div>
+        <div class="info-box">
+          <i class="fas fa-envelope"></i>
+          <h3>Email</h3>
+          <a href="mailto:notehub@gmail.com">notehub@gmail.com</a>
+        </div>
+        <div class="info-box">
+          <i class="fas fa-phone"></i>
+          <h3>Call Us</h3>
+          <p>+91 1234567823</p>
+        </div>
+        <div class="info-box">
+          <i class="fas fa-share-alt"></i>
+          <h3>Follow Us</h3>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2023 NoteHub. All rights reserved.</p>
+  </footer>
+</body>
+</html>
